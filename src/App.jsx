@@ -9,6 +9,8 @@ import Services from "./pages/Services/Services"
 import Training from "./pages/Training/Training"
 import About from "./pages/About/About"
 import Contact from "./pages/Contact/Contact" 
+import NotFound from "./pages/NotFound/NotFound"
+import RouteSeo from "./seo/RouteSeo"
 
 // Estates
 import InsightsPage from "./pages/Estates/Insights/Insights"
@@ -59,6 +61,7 @@ function BareLayout({ children }) {
 function App() {
   return (
     <BrowserRouter>
+      <RouteSeo />
       <ScrollToTop />
       <ChatButton />
 
@@ -99,6 +102,9 @@ function App() {
         <Route path="/training/corporate"       element={<BareLayout><CorporatePage /></BareLayout>} />
         <Route path="/training/schedule"        element={<BareLayout><SchedulePage /></BareLayout>} />
         <Route path="/training/enroll"          element={<BareLayout><EnrollPage /></BareLayout>} />
+
+        {/* ── 404 (must stay last) ── */}
+        <Route path="*" element={<DefaultLayout><NotFound /></DefaultLayout>} />
 
       </Routes>
     </BrowserRouter>
